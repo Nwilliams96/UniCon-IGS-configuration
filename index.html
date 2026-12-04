@@ -165,6 +165,11 @@
           where you will clone your project. The downloader checks every file against the archive checksum,
           resumes partial downloads, reuses verified files, and refuses to overwrite conflicting files.
         </p>
+        <p>
+          Downloads retry temporary failures automatically. For these public ENA FASTQs only, the downloader
+          may fall back to unencrypted HTTP if HTTPS remains unavailable. The website and checksum manifest
+          remain HTTPS-only, and every FASTQ must pass its checksum check.
+        </p>
         <div class="code-panel">
           <div class="code-panel__bar">
             <span>Download the ten AMT29 samples</span>

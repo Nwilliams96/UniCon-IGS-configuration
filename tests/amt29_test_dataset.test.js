@@ -73,3 +73,11 @@ test("test-dataset guidance appears after the pipeline explanation and matches t
   assert.match(html, /not\s+measured AMT29 pool concentrations/);
   assert.match(source, /https:\/\/github\.com\/Nwilliams96\/UniCon-IGS\.git/);
 });
+
+test("download guidance explains the restricted unencrypted fallback and checksum safeguards", () => {
+  const guidance = html.replace(/\s+/g, " ");
+  assert.match(guidance, /public ENA FASTQs only/);
+  assert.match(guidance, /unencrypted HTTP if HTTPS remains unavailable/);
+  assert.match(guidance, /website and checksum manifest remain HTTPS-only/);
+  assert.match(guidance, /every FASTQ must pass its checksum check/);
+});
